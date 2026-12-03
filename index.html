@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CargoOptima — Algorithm Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-name">CargoOptima</span>
+          <span class="brand-sub">0/1 Knapsack Algorithm Explorer</span>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <span class="pill-tag">4 Algorithmic Paradigms</span>
+        <button type="button" id="themeToggle" class="icon-btn" title="Toggle Dark/Light Theme" aria-label="Toggle Dark/Light Theme">
+          <svg id="themeIconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- Problem Overview Section (Required by Assignment) -->
+    <section class="hero-section">
+      <div class="hero-header">
+        <div>
+          <span class="eyebrow">Real-World Optimization Problem</span>
+          <h1>Emergency Relief Cargo Packing</h1>
+        </div>
+        <button type="button" id="toggleBriefBtn" class="btn btn-ghost btn-sm">Hide Brief</button>
+      </div>
+
+      <div id="problemBrief" class="brief-grid">
+        <article class="brief-card">
+          <div class="brief-num">01</div>
+          <h2>What is the Problem?</h2>
+          <p>
+            A relief drone has a strict maximum weight limit <strong>W</strong>. Given a list of supply items—each with an indivisible <strong>weight</strong> and <strong>priority value</strong>—you must choose which items to pack (1) or leave behind (0).
+          </p>
+        </article>
+        <article class="brief-card">
+          <div class="brief-num">02</div>
+          <h2>Why It Matters in Real Life</h2>
+          <p>
+            Resource-constrained selection powers disaster-relief logistics, airline cargo loading, cloud VM server placement, and financial capital budgeting where capacity cannot be exceeded.
+          </p>
+        </article>
+        <article class="brief-card">
+          <div class="brief-num">03</div>
+          <h2>What This App Computes</h2>
+          <p>
+            Given your capacity and items, it computes the optimal (or heuristic) subset to pack, total value achieved, weight utilization, execution trace, and compares <strong>4 distinct algorithms</strong> side by side.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workbench -->
+    <div class="workbench">
+      <!-- Left Column: Input Studio -->
+      <section class="panel input-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Input Studio</h2>
+            <p class="panel-sub">Configure drone capacity &amp; cargo manifest</p>
+          </div>
+          <span id="itemCounterBadge" class="counter-badge">0 / 18 items</span>
+        </div>
+
+        <!-- Preset Pills -->
+        <div class="presets-bar">
+          <span class="presets-label">Presets:</span>
+          <button type="button" id="loadSampleBtn" class="chip-btn">Disaster Relief</button>
+          <button type="button" id="loadGreedyTrapBtn" class="chip-btn chip-accent">Greedy Trap</button>
+          <button type="button" id="loadDenseBtn" class="chip-btn">Dense (10 items)</button>
+          <button type="button" id="clearItemsBtn" class="chip-btn chip-danger">Clear</button>
+        </div>
+
+        <form id="knapsackForm" novalidate>
+          <!-- Capacity Slider + Input -->
+          <div class="capacity-card">
+            <div class="capacity-top">
+              <label for="capacityInput">Max Drone Capacity (kg)</label>
+              <div class="capacity-input-wrap">
+                <input type="number" id="capacityInput" min="1" max="500" step="1" value="15" required />
+                <span class="unit">kg</span>
+              </div>
+            </div>
+            <input type="range" id="capacitySlider" min="1" max="100" value="15" aria-label="Capacity slider" />
+            <div class="capacity-hints">
+              <span>1 kg</span>
+              <span>Slider: 1–100 kg (type up to 500 kg)</span>
+              <span>100 kg</span>
+            </div>
+          </div>
+
+          <!-- Items List -->
+          <div class="items-toolbar">
+            <h3>Cargo Manifest</h3>
+            <button type="button" id="addItemBtn" class="btn btn-outline btn-sm">+ Add Item</button>
+          </div>
+
+          <div class="table-container">
+            <table class="manifest-table">
+              <thead>
+                <tr>
+                  <th>Item Name</th>
+                  <th style="width: 82px;">Wt (kg)</th>
+                  <th style="width: 88px;">Value</th>
+                  <th style="width: 40px;"></th>
+                </tr>
+              </thead>
+              <tbody id="itemsBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Validation Alert -->
+          <div id="errorBox" class="alert-error hidden" role="alert">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+            <span id="errorText"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            Run All 4 Algorithms
+          </button>
+        </form>
+      </section>
+
+      <!-- Right Column: Output & Comparison Studio -->
+      <section class="panel output-panel">
+        <!-- Empty State before running -->
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <h3>Ready to Explore Algorithms</h3>
+          <p>Adjust your capacity and cargo items on the left, then click <strong>Run All 4 Algorithms</strong> to compare Brute Force, Backtracking, Greedy, and Dynamic Programming.</p>
+        </div>
+
+        <!-- Results Container -->
+        <div id="resultsContainer" class="hidden">
+          <!-- Comparison Summary Strip -->
+          <div class="panel-header">
+            <div>
+              <h2>Algorithm Comparison</h2>
+              <p class="panel-sub">Click any card or tab below to inspect its step-by-step logic</p>
+            </div>
+            <span id="bestOptimalBanner" class="optimal-banner"></span>
+          </div>
+
+          <div id="comparisonGrid" class="comparison-grid"></div>
+
+          <!-- Visual Work Comparison Bar Chart -->
+          <div class="chart-card">
+            <div class="chart-header">
+              <span>Relative Search / Computation Work (Lower = Fewer Operations)</span>
+              <span class="chart-note">Logarithmic visual scale</span>
+            </div>
+            <div id="workChart" class="work-chart"></div>
+          </div>
+
+          <!-- 4 Approach Tabs -->
+          <div class="tabs-bar" role="tablist" aria-label="Algorithm Approaches">
+            <button type="button" class="tab-btn active" data-algo="bruteForce" role="tab">1. Brute Force</button>
+            <button type="button" class="tab-btn" data-algo="backtracking" role="tab">2. Backtracking</button>
+            <button type="button" class="tab-btn" data-algo="greedy" role="tab">3. Greedy</button>
+            <button type="button" class="tab-btn" data-algo="dynamicProgramming" role="tab">4. Dynamic Prog.</button>
+          </div>
+
+          <!-- Active Algorithm Deep-Dive Panel -->
+          <div id="algoDetail" class="algo-detail"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>CargoOptima • Algorithm Explorer Project</span>
+      <span>Brute Force • Backtracking • Greedy • Dynamic Programming</span>
+    </div>
+  </footer>
+
+  <!-- Namespace & Algorithm Scripts -->
+  <script>
+    window.KnapsackAlgorithms = {};
+  </script>
+  <script src="algorithms/bruteforce.js"></script>
+  <script src="algorithms/backtracking.js"></script>
+  <script src="algorithms/greedy.js"></script>
+  <script src="algorithms/dynamicprograming.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
