@@ -65,9 +65,10 @@ algorithm-explorer/
 
 ## Contributors
 
-- Nishanth
-- Parimala Nakka
+- Nishanth Reddy
+- Parimala
 - Manvitha
+- Sai Teja
 
 ## Purpose
 
